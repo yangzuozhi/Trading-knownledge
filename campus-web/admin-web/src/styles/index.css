@@ -1,0 +1,139 @@
+/* ============================================================
+ * 统一设计令牌（三端共用：运营端 / 教学端 / 学习端）
+ * 主色沿用「靛蓝」品牌色，学习端原有视觉作为基准，
+ * 运营端/教学端由蓝色主色对齐到同一套色板。
+ * 修改这里的变量即可全局换肤，无需逐个页面调整。
+ * ============================================================ */
+:root {
+  /* 主色阶 */
+  --c-primary: #4f46e5;
+  --c-primary-dark: #4338ca;
+  --c-primary-2: #7c3aed;
+  --c-accent: #06b6d4;
+  --c-primary-soft: #eef2ff;
+  --c-primary-soft-2: #e0e7ff;
+
+  /* 语义色 */
+  --c-ok: #10b981;
+  --c-warn: #f59e0b;
+  --c-danger: #ef4444;
+  --c-info: #0ea5e9;
+
+  /* 中性色 */
+  --c-bg: #f6f7fb;
+  --c-surface: #ffffff;
+  --c-border: #e6eaf2;
+  --c-border-strong: #d8dfec;
+  --c-text: #0f172a;
+  --c-text-sub: #64748b;
+  --c-text-mute: #94a3b8;
+  --c-sider-bg: #0f172a;
+  --c-sider-line: #1e293b;
+
+  /* 形状 / 阴影 */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow-card: 0 12px 30px -24px rgba(15, 23, 42, .55);
+  --shadow-pop: 0 18px 44px -28px rgba(15, 23, 42, .55);
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- 页面骨架（三端统一） ---------------- */
+.page-card {
+  background: var(--c-surface);
+  border-radius: var(--radius);
+  padding: 18px;
+  border: 1px solid var(--c-border);
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+/* 带返回按钮的页头：整体对齐更紧凑 */
+.page-header:has(> .page-back) { justify-content: flex-start; }
+.page-header:has(> .page-back) > .page-back { margin-right: 2px; }
+.page-header .ph-main { flex: 1; min-width: 0; }
+.page-header > .el-button,
+.page-header > .head-actions,
+.page-header > div:last-child:not(.ph-main) { margin-left: auto; }
+.page-title { font-size: 18px; font-weight: 700; margin: 0; }
+.page-desc { font-size: 13px; color: var(--c-text-sub); margin: 4px 0 0; }
+.toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+/* ---------------- Element Plus 统一主题 ---------------- */
+:root {
+  --el-color-primary: #4f46e5;
+  --el-color-primary-light-3: #818cf8;
+  --el-color-primary-light-5: #a5b4fc;
+  --el-color-primary-light-7: #c7d2fe;
+  --el-color-primary-light-8: #ddd6fe;
+  --el-color-primary-light-9: #eef2ff;
+  --el-color-primary-dark-2: #4338ca;
+  --el-color-success: #10b981;
+  --el-color-warning: #f59e0b;
+  --el-color-danger: #ef4444;
+  --el-color-info: #64748b;
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-color: #e6eaf2;
+  --el-border-color-light: #edf0f7;
+  --el-border-color-lighter: #f1f4fa;
+  --el-text-color-primary: #0f172a;
+  --el-text-color-regular: #475569;
+  --el-text-color-secondary: #64748b;
+  --el-font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 按钮：统一高度与圆角，主按钮带品牌渐变 */
+.el-button { font-weight: 500; }
+.el-button--primary {
+  background: linear-gradient(120deg, var(--c-primary), var(--c-primary-2));
+  border: none;
+  box-shadow: 0 6px 16px -10px rgba(79, 70, 229, .9);
+}
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background: linear-gradient(120deg, #6366f1, #8b5cf6);
+  border: none;
+}
+.el-button.is-round { border-radius: 999px; }
+
+/* 卡片化的表格 / 弹窗 */
+.el-card { border-radius: var(--radius); border-color: var(--c-border); box-shadow: none; }
+.el-dialog { border-radius: var(--radius); }
+.el-drawer__header { margin-bottom: 12px; font-weight: 700; }
+.el-table th.el-table__cell {
+  background: #f8fafc;
+  color: var(--c-text-sub);
+  font-weight: 600;
+}
+.el-tabs__item.is-active { font-weight: 600; }
+.el-progress-bar__outer { border-radius: 99px; }
+
+/* ---------------- 通用工具类 ---------------- */
+.muted { color: var(--c-text-sub); font-size: 13px; }
+.link { cursor: pointer; }
+.link:hover { color: var(--c-primary); }
+.grad-text {
+  background: linear-gradient(100deg, var(--c-primary), var(--c-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------------- 滚动条 ---------------- */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+::-webkit-scrollbar-track { background: transparent; }

@@ -1,0 +1,1 @@
+-- 增量脚本目录：schema.sql 全量 + migrations 增量
